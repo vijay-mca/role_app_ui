@@ -9,6 +9,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort, Sort } from '@angular/material/sort';
 import { CommonService } from '../../core/common.service';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
+import { MessageEnum } from '../../shared/enum/message.enum';
 
 @Component({
   selector: 'app-roles',
@@ -29,6 +30,8 @@ export class RolesComponent implements OnInit {
   sortColumn: string = 'name';
   sortOrder: 'asc' | 'desc' = 'asc';
 
+  isLoader: boolean = false;
+
   /** Reference to the Material Paginator for handling pagination */
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -36,7 +39,7 @@ export class RolesComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    public commonService: CommonService,
     private rolesService: RolesService
   ) { }
 
@@ -113,33 +116,40 @@ export class RolesComponent implements OnInit {
    * Fetches all roles from the server and updates the table data.
    */
   async getAllRoles() {
-    const params = {
-      sortColumn: this.sortColumn, // Column to sort by
-      sortOrder: this.sortOrder,   // Sorting direction
-      search: "",         // Search keyword (empty for all)
-      pageSize: this.pageSize,       // Number of records per page
-      pageNo: this.pageNo           // Page number
-    };
-    // Step 1: Send API request to fetch roles
-    const response = await this.rolesService.getAllRoles(params);
+    try {
+      const params = {
+        sortColumn: this.sortColumn, // Column to sort by
+        sortOrder: this.sortOrder,   // Sorting direction
+        search: "",         // Search keyword (empty for all)
+        pageSize: this.pageSize,       // Number of records per page
+        pageNo: this.pageNo           // Page number
+      };
+      this.isLoader = true;
+      // Step 1: Send API request to fetch roles
+      const response = await this.rolesService.getAllRoles(params);
 
-    if (response) {
-      // Step 2: Parse JSON data
-      const { status, statusCode, message, data } = response;
+      if (response) {
+        // Step 2: Parse JSON data
+        const { status, statusCode, message, data } = response;
 
-      // Step 3: Check if request was successful
-      if (statusCode === HttpStatusCode.Ok && status === 'success') {
-        // Step 4: Map server response to table data structure
-        const roles = data.roles?.map((role: any) => ({
-          id: role.id,
-          name: role.role_name,
-          modules: role.modules
-        })) || [];
-        this.dataSource = new MatTableDataSource(roles)
-        this.totalCount = data.totalCount;
-      } else {
-        this.commonService.showError(message); // Display error if request failed
+        // Step 3: Check if request was successful
+        if (statusCode === HttpStatusCode.Ok && status === 'success') {
+          // Step 4: Map server response to table data structure
+          const roles = data.roles?.map((role: any) => ({
+            id: role.id,
+            name: role.role_name,
+            modules: role.modules
+          })) || [];
+          this.dataSource = new MatTableDataSource(roles)
+          this.totalCount = data.totalCount;
+        } else {
+          this.commonService.showError(message); // Display error if request failed
+        }
       }
+    } catch (error) {
+      this.commonService.showError(MessageEnum.INTERNAL_SERVER_ERROR);
+    } finally {
+      this.isLoader = false;
     }
   }
 

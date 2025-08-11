@@ -16,6 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LogoutComponent } from './components/logout/logout.component';
@@ -24,6 +25,7 @@ import { DemoPage1Component } from './components/demo-page1/demo-page1.component
 import { DemoPage2Component } from './components/demo-page2/demo-page2.component';
 import { InputTrimDirective } from './directives/input-trim.directive';
 import { AlertComponent } from './components/alert/alert.component';
+import { LoaderComponent } from './components/loader/loader.component';
 
 @NgModule({
   imports: [
@@ -45,6 +47,7 @@ import { AlertComponent } from './components/alert/alert.component';
     MatPaginatorModule,
     MatSnackBarModule,
     MatSortModule,
+    MatProgressSpinnerModule,
   ],
   exports: [
     ReactiveFormsModule,
@@ -67,7 +70,15 @@ import { AlertComponent } from './components/alert/alert.component';
     MatTabsModule,
     MatSnackBarModule,
     MatSortModule,
-    InputTrimDirective
+    InputTrimDirective,
+    MatProgressSpinnerModule,
+    HeaderComponent,
+    LogoutComponent,
+    DemoPage1Component,
+    DemoPage2Component,
+    InputTrimDirective,
+    AlertComponent,
+    LoaderComponent
   ],
   declarations: [
     HeaderComponent,
@@ -75,7 +86,8 @@ import { AlertComponent } from './components/alert/alert.component';
     DemoPage1Component,
     DemoPage2Component,
     InputTrimDirective,
-    AlertComponent
+    AlertComponent,
+    LoaderComponent
   ]
 })
 export class SharedModule { }

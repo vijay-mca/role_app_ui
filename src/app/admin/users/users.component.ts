@@ -34,6 +34,8 @@ export class UsersComponent implements OnInit, AfterViewInit {
   sortColumn: string = 'name';
   sortOrder: 'asc' | 'desc' = 'asc';
 
+  isLoader: boolean = false;
+
   /** Reference to the Material Paginator for handling pagination */
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -88,6 +90,7 @@ export class UsersComponent implements OnInit, AfterViewInit {
     };
 
     try {
+      this.isLoader = false;
       const resUsers = await this.usersService.getUsers(params);
 
       if (resUsers.statusCode === 200 && resUsers.status === 'success') {
@@ -98,6 +101,8 @@ export class UsersComponent implements OnInit, AfterViewInit {
       }
     } catch (error) {
       this.commonService.showError(MessageEnum.INTERNAL_SERVER_ERROR);
+    } finally {
+      this.isLoader = false;
     }
   }
 
@@ -176,11 +181,12 @@ export class UsersComponent implements OnInit, AfterViewInit {
 
       alretDialogRef.afterClosed().subscribe(async (isConfirm: boolean) => {
         if (isConfirm) {
+          this.isLoader = true;
           const response = await this.usersService.deleteUser({ userId: user.id });
 
           if (response.statusCode === 200 && response.status === 'success') {
             this.commonService.showSuccess(response.message);
-            this.loadUsers();
+            await this.loadUsers();
           } else {
             this.commonService.showError(response.message || 'Failed to delete user.');
           }

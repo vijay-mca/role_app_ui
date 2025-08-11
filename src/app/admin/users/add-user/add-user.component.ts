@@ -33,6 +33,8 @@ export class AddUserComponent implements OnInit {
   /** Holds the current user ID (0 for new user, >0 for edit mode) */
   userId: number = 0;
 
+  isLoader: boolean = false;
+
   /**
    * @param data - Data injected from parent component, contains `userId`
    * @param dialogRef - Reference to the current dialog
@@ -68,18 +70,20 @@ export class AddUserComponent implements OnInit {
    */
   private async loadRoles() {
     try {
-      const resRoles = await this.rolesService.getRolesDropdown();
-      if (resRoles.statusCode === 200 && resRoles.status === 'success') {
-        this.roles = resRoles.data.roles?.map((role: any) => ({
+      this.isLoader = true;
+      const response = await this.rolesService.getRolesDropdown();
+      if (response.statusCode === 200 && response.status === 'success') {
+        this.roles = response.data.roles?.map((role: any) => ({
           id: role.id,
           name: role.role_name
         })) || [];
       } else {
-        alert(resRoles.message || 'Failed to load roles.');
+        this.commonService.showError(response.message || 'Failed to load roles.');
       }
     } catch (error) {
-      console.error('Error loading roles:', error);
-      alert('Error loading roles. Please try again.');
+      this.commonService.showError(MessageEnum.INTERNAL_SERVER_ERROR);
+    } finally {
+      this.isLoader = false;
     }
   }
 
@@ -164,6 +168,7 @@ export class AddUserComponent implements OnInit {
    */
   async getUser(): Promise<void> {
     try {
+      this.isLoader = true;
       const response = await this.usersService.getUser({ userId: this.userId });
       if (response.statusCode === 200 && response.status === 'success') {
         const { data } = response;
@@ -180,6 +185,8 @@ export class AddUserComponent implements OnInit {
       }
     } catch (error) {
       this.commonService.showError(MessageEnum.INTERNAL_SERVER_ERROR);
+    } finally {
+      this.isLoader = false;
     }
   }
 
@@ -231,12 +238,13 @@ export class AddUserComponent implements OnInit {
       this.fgUser.markAllAsTouched();
       return false;
     }
+    this.isLoader = true;
     if (this.userId === 0) {
       await this.addUser();
     } else {
       await this.updateUser();
     }
-
+    this.isLoader = false;
     return false;
   }
 

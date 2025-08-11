@@ -37,6 +37,8 @@ export class AddRoleComponent implements OnInit {
   /** ID of the role being edited (0 if adding a new role) */
   roleId: number = 0;
 
+  isLoader: boolean = false;
+
   constructor(
     @Inject(MAT_DIALOG_DATA) private data: any, // Passed data containing `roleId`
     private dialogRef: MatDialogRef<AddRoleComponent>,
@@ -118,13 +120,13 @@ export class AddRoleComponent implements OnInit {
       this.fgRole.markAllAsTouched();
       return false;
     }
-
+    this.isLoader = true;
     if (this.data.roleId !== 0) {
       await this.updateRole();
     } else {
       await this.addRole();
     }
-
+    this.isLoader = false;
     return true;
   }
 
@@ -168,6 +170,8 @@ export class AddRoleComponent implements OnInit {
         roleId: this.data.roleId
       };
 
+      this.isLoader = true;
+
       const response = await this.rolesService.getRole(params);
 
       if (response?.statusCode === HttpStatusCode.Ok && response.status === 'success') {
@@ -183,6 +187,8 @@ export class AddRoleComponent implements OnInit {
       }
     } catch (error) {
       this.commonService.showError(MessageEnum.INTERNAL_SERVER_ERROR);
+    } finally {
+      this.isLoader = false;
     }
   }
 
@@ -243,6 +249,7 @@ export class AddRoleComponent implements OnInit {
    */
   async modulesDropdown() {
     try {
+      this.isLoader = true;
       const response = await this.rolesService.getModulesDropdown();
 
       if (response?.statusCode === HttpStatusCode.Ok && response.status === 'success') {
@@ -252,6 +259,8 @@ export class AddRoleComponent implements OnInit {
       }
     } catch (error) {
       this.commonService.showError(MessageEnum.INTERNAL_SERVER_ERROR);
+    } finally {
+      this.isLoader = false;
     }
   }
 }

@@ -1,7 +1,8 @@
-<div class="container">
+<app-loader *ngIf="isLoader"></app-loader>
+<div class="container" *ngIf="!isLoader">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h3>Users</h3>
-    <button mat-raised-button color="primary" type="button" (click)="openAddUserDialog(0)">+ Add User</button>
+    <button mat-raised-button color="primary" type="button" (click)="openAddUserDialog(0)" *ngIf="commonService.isAdmin">+ Add User</button>
   </div>
 
   <table mat-table [dataSource]="dataSource" matSort (matSortChange)="handleSort($event)" [matSortActive]="sortColumn" [matSortDirection]="sortOrder"

@@ -1,7 +1,8 @@
-<div class="container">
+<app-loader *ngIf="isLoader"></app-loader>
+<div class="container" *ngIf="!isLoader">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h3>Roles</h3>
-    <button mat-raised-button color="primary" (click)="openAddRoleDialog(0)">+ Add Role</button>
+    <button mat-raised-button color="primary" (click)="openAddRoleDialog(0)" *ngIf="commonService.isAdmin">+ Add Role</button>
   </div>
 
   <table mat-table [dataSource]="dataSource" matSort (matSortChange)="handleSort($event)" [matSortActive]="sortColumn"
@@ -19,8 +20,12 @@
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef> Actions </th>
       <td mat-cell *matCellDef="let role">
-        <button mat-button color="primary" type="button" (click)="openAddRoleDialog(role.id)">Edit</button>
-        <button mat-button color="warn" type="button" (click)="deleteRole(role)">Delete</button>
+        <button mat-icon-button color="primary" type="button" (click)="openAddRoleDialog(role.id)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" type="button" (click)="deleteRole(role)">
+          <mat-icon>delete</mat-icon>
+        </button>
       </td>
     </ng-container>
 
