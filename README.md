@@ -42,7 +42,7 @@ Angular CLI helps you create, build, and manage Angular projects.
     npm install --force
 ### 6. Run the Angular development server
 #### Start the app locally:
-    ng serve
+    npm start
 
 #### By default, it will be available at:
 http://localhost:4200
