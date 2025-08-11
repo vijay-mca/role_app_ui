@@ -26,6 +26,7 @@ import { DemoPage2Component } from './components/demo-page2/demo-page2.component
 import { InputTrimDirective } from './directives/input-trim.directive';
 import { AlertComponent } from './components/alert/alert.component';
 import { LoaderComponent } from './components/loader/loader.component';
+import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 
 @NgModule({
   imports: [
@@ -87,7 +88,8 @@ import { LoaderComponent } from './components/loader/loader.component';
     DemoPage2Component,
     InputTrimDirective,
     AlertComponent,
-    LoaderComponent
+    LoaderComponent,
+    PageNotFoundComponent
   ]
 })
 export class SharedModule { }

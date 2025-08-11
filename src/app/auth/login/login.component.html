@@ -1,4 +1,5 @@
-<form class="mt-4" [formGroup]="fgAdminLogin">
+<app-loader *ngIf="isLoader"></app-loader>
+<form class="mt-4" [formGroup]="fgAdminLogin" *ngIf="!isLoader">
     <mat-form-field appearance="outline" class="w-100 mb-3">
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email" />

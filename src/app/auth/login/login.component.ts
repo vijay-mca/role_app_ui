@@ -12,7 +12,7 @@ import { MessageEnum } from '../../shared/enum/message.enum';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-  
+
   /**
    * @property type
    * @description Determines the login type (e.g., 'admin', 'user'), passed from parent component.
@@ -24,6 +24,8 @@ export class LoginComponent implements OnInit {
    * @description Reactive form group for admin login fields.
    */
   fgAdminLogin!: FormGroup;
+
+  isLoader: boolean = false;
 
   /**
    * @constructor
@@ -75,6 +77,7 @@ export class LoginComponent implements OnInit {
    */
   async login(): Promise<void> {
     try {
+      this.isLoader = true;
       // Prepare login payload from form values
       const payload = {
         email: this.fcEmail.value,
@@ -114,6 +117,8 @@ export class LoginComponent implements OnInit {
     } catch (error) {
       // Catch network/server errors and show a generic message
       this.commonService.showError(MessageEnum.INTERNAL_SERVER_ERROR);
+    } finally {
+      this.isLoader = false;
     }
   }
 }

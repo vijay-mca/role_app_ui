@@ -19,7 +19,8 @@ export class LogoutComponent implements OnInit {
   ngOnInit(): void {
     this.commonService.routes = [];
     this.cookieService.deleteAll('/');
-    this.router.navigate(['/login']);
+
+    this.router.navigate([`/auth`]);
   }
 
 }

@@ -109,11 +109,7 @@ export class CommonService {
      * @returns string - The first path segment, or an empty string if unavailable.
      */
     getPathPrefix(): string {
-        let root = this.route.root;
-        if (root && root.firstChild) {
-            return root.firstChild.snapshot.url[0]?.path || '';
-        }
-        return '';
+        return this.isAdmin ? '/admin' : '/app';
     }
 
     /**

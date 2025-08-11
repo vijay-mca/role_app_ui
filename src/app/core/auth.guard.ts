@@ -54,7 +54,7 @@ export class AuthGuard implements CanActivate, CanActivateChild {
 
     // If token doesn't exist, redirect to logout
     if (!token) {
-      this.router.navigate([`${this.commonService.getPathPrefix()}/logout`]);
+      this.router.navigate([`/logout`]);
       return false;
     }
 
@@ -68,7 +68,7 @@ export class AuthGuard implements CanActivate, CanActivateChild {
 
     // If non-root URL and no module match, block access
     if (state.url !== '/' && moduleId === 0) {
-      this.router.navigate([`${this.commonService.getPathPrefix()}/logout`]);
+      this.router.navigate([`/logout`]);
       return false;
     }
 
@@ -77,7 +77,7 @@ export class AuthGuard implements CanActivate, CanActivateChild {
 
     // If verification API fails, log out
     if (!verificationResult) {
-      this.router.navigate([`${this.commonService.getPathPrefix()}/logout`]);
+      this.router.navigate([`/logout`]);
       return false;
     }
 
@@ -93,7 +93,7 @@ export class AuthGuard implements CanActivate, CanActivateChild {
       return true;
     } else {
       // Otherwise, redirect to logout
-      this.router.navigate([`${this.commonService.getPathPrefix()}/logout`]);
+      this.router.navigate([`/logout`]);
       return false;
     }
   }

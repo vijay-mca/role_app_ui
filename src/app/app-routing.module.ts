@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './core/auth.guard';
+import { PageNotFoundComponent } from './shared/components/page-not-found/page-not-found.component';
+import { LogoutComponent } from './shared/components/logout/logout.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
@@ -11,19 +13,20 @@ const routes: Routes = [
   {
     path: 'admin',
     loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule),
-    canActivateChild: [AuthGuard],
-    data: { roles: ['Admin'] }
+    canActivateChild: [AuthGuard]
   },
   {
-    path: '',
+    path: 'app',
     loadChildren: () => import('./user/user.module').then(m => m.UserModule),
-    canActivateChild: [AuthGuard],
-    data: { roles: ['User'] }
+    canActivateChild: [AuthGuard]
+  },
+  {
+    path: 'logout',
+    component: LogoutComponent
   },
   {
     path: '**',
-    redirectTo: 'auth',
-    pathMatch: 'full'
+    component: PageNotFoundComponent
   }
 ];
 
