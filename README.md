@@ -35,7 +35,7 @@ Angular CLI helps you create, build, and manage Angular projects.
     ng version
 ### 4. Clone the repository
 <!--  -->
-    git clone https://github.com/yourusername/role_app_ui.git
+    git clone https://github.com/vijay-mca/role_app_ui.git
     cd role_app_ui
 ### 4. Install project dependencies
 <!--  -->
