@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>{{roleId === 0 ? 'Create New Role' : 'Update Role'}}</h2>
+<mat-divider></mat-divider>
+<form mat-dialog-content [formGroup]="fgRole">
+  <mat-form-field appearance="outline" class="w-100 mb-3">
+    <mat-label>Role Name</mat-label>
+    <input matInput name="roleName" size="small" formControlName="roleName" #refRoleName />
+    <mat-error *ngIf="(fcRoleName.touched || fcRoleName.dirty) && fcRoleName.hasError('required')">Role name is required!</mat-error>
+  </mat-form-field>
+
+  <div class="mb-3" #refModule>
+    <label><strong>Modules:</strong></label>
+    <div *ngFor="let module of allModules">
+      <mat-checkbox [checked]="selectedModules.includes(module.id.toString())" [value]="module.id.toString()" (change)="onCheckboxChange($event)">
+        {{ module.name }}
+      </mat-checkbox>
+    </div>
+    <mat-error *ngIf="isModuleClicked && faModules.value?.length === 0">Module is required!</mat-error>
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-raised-button color="primary" type="button" (click)="submitRole($event)">{{roleId === 0 ? 'Add' : 'Update'}}</button>
+  </div>
+</form>

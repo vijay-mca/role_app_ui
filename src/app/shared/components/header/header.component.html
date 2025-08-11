@@ -1,0 +1,9 @@
+<mat-toolbar class="toolbar">
+  <span class="app-title">Role App</span>
+
+  <span class="spacer"></span>
+
+  <nav class="nav-links">
+    <button mat-button routerLinkActive="active" *ngFor="let route of commonService.routes" [routerLink]="route.routeSlug">{{ route.name }}</button>
+  </nav>
+</mat-toolbar>

@@ -1,0 +1,44 @@
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.user-card {
+  width: 400px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.user-avatar {
+  background: #3f51b5;
+  color: white;
+  border-radius: 50%;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+mat-card-title {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+mat-card-subtitle {
+  font-weight: 400;
+  color: gray;
+  font-size: 1rem;
+}
+
+mat-card-content p {
+  font-size: 1.1rem;
+  margin: 8px 0;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+}

@@ -1,0 +1,35 @@
+/* Remove scroll globally */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Outer container that fills full height and centers content */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f3f3f3;
+  overflow: hidden;
+}
+
+/* Centered login box */
+.auth-box {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Stop tab content from scrolling */
+::ng-deep .mat-tab-body-content {
+  overflow: hidden !important;
+  height: auto !important;
+  max-height: 100% !important;
+}

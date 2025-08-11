@@ -1,0 +1,23 @@
+<div class="dashboard-container">
+  <mat-card class="user-card">
+    <mat-card-header>
+      <div mat-card-avatar class="user-avatar">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <mat-card-title>{{ user.name || 'User Name' }}</mat-card-title>
+      <mat-card-subtitle>{{ user.role || 'Role' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p><strong>Email:</strong> {{ user.email || 'Not Provided' }}</p>
+      <p><strong>Mobile:</strong> {{ user.mobile || 'Not Provided' }}</p>
+      <p><strong>Address:</strong> {{ user.address || 'Not Provided' }}</p>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-stroked-button color="warn" (click)="logout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

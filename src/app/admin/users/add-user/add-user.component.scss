@@ -1,0 +1,15 @@
+.error-list div {
+  margin: 0.15rem 0;
+  display: block;
+  color: #f44336; /* typical Angular Material error color */
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* Ensure mat-error has enough space and is displayed as block */
+.mat-form-field .mat-error {
+  display: block;
+  position: relative;
+  z-index: 10;
+  white-space: normal;
+}
